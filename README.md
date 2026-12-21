@@ -12,8 +12,10 @@ the **M5Stack Unit C6L**, which gets:
 * A new SSD1306 SPI display driver that safely shares the SPI bus with the LoRa radio
 * Test mode in the C6L companion firmware: an app-controlled screen can send synthetic text
   packets with random sender/receiver identities, configurable hop bytes (1/2/3-byte short IDs),
-  optional region scoping, and a flood/direct choice. Test state resets on reboot and normal
-  app messages are unaffected
+  a random fake-hop range, optional region scoping, and a flood/direct choice. It can also send
+  flood adverts from a fresh random repeater each time, with random GPS positions inside a
+  100 km radius of a map-picked point. Test state resets on reboot and normal app messages are
+  unaffected
 
 ## About MeshCore
 
@@ -55,6 +57,7 @@ For developers:
 
 - Install [PlatformIO](https://docs.platformio.org) in [Visual Studio Code](https://code.visualstudio.com).
 - Clone and open the MeshCore repository in Visual Studio Code.
+- For the LilyGO T3 STM32, see the [board build and flashing guide](./variants/lilygo_t3_stm32/README.md).
 - See the example applications you can modify and run:
   - [Companion Radio](./examples/companion_radio) - For use with an external chat app, over BLE, USB or Wi-Fi.
   - [KISS Modem](./examples/kiss_modem) - Serial KISS protocol bridge for host applications. ([protocol docs](./docs/kiss_modem_protocol.md))
